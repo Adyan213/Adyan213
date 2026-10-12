@@ -1,73 +1,160 @@
 # Hi, I'm Adyan Mukadam 👋
 
-I'm a Computer Science student at Pillai College of Engineering specializing in Biomedical Machine Learning, Medical Imaging AI, and Clinical Data Science. My work spans clinical risk prediction and medical image analysis using real-world healthcare datasets, including MIMIC-IV electronic health records and NIH ChestX-ray14 radiographs. I focus on building interpretable AI systems that combine strong predictive performance with clinically meaningful explanations through techniques such as SHAP and Grad-CAM.
+I'm a Computer Science student at **Pillai College of Engineering** specializing in Biomedical Machine Learning, Medical Imaging AI, and Clinical Data Science. My work spans clinical risk prediction, medical image classification and detection, and survival analysis using real-world healthcare datasets, including MIMIC-IV electronic health records and NIH ChestX-ray14 radiographs.
 
-Currently building toward graduate school opportunities in Biomedical ML, Health Informatics, and Medical AI.
+I focus on building interpretable AI systems while investigating data leakage, dataset bias, clinical confounding, and the limitations of predictive models.
+
+Currently building toward graduate school opportunities in **Biomedical ML, Health Informatics, and Medical AI**. I'm interested in research opportunities involving clinical machine learning, medical imaging, and AI-driven healthcare.
 
 ---
 
 ### 🛠️ Tech Stack
 
-*   **Languages:** Python, SQL, JavaScript (ES6+), C
-*   **ML & Deep Learning:** PyTorch, Scikit-Learn, XGBoost, TensorFlow, SHAP, torchvision
-*   **Medical Imaging & Vision:** OpenCV, Grad-CAM (Interpretability Frameworks)
-*   **Data & Infrastructure:** Google BigQuery, SQLite, Pandas, NumPy, Git/GitHub
+- **Languages:** Python, SQL, JavaScript (ES6+), C
+- **ML & Deep Learning:** PyTorch, Scikit-learn, XGBoost, TensorFlow, torchvision
+- **Medical Imaging & Vision:** OpenCV, CNNs, DenseNet121, object detection, Grad-CAM
+- **Clinical Statistics:** Kaplan–Meier estimation, Cox proportional hazards, censoring, hazard ratios, concordance analysis
+- **Explainability:** SHAP, Grad-CAM, feature importance, error analysis
+- **Data & Infrastructure:** Google BigQuery, SQLite, Pandas, NumPy, Git/GitHub
 
 ---
 
 ### 🩺 Biomedical Machine Learning Projects
 
-#### ChestX-ray14 Multi-Label Disease Classification
+#### 1. MIMIC-IV ICU Mortality Prediction & Survival Analysis
 
-- **Overview:** Built an interpretable deep learning pipeline for automated thoracic disease detection using the NIH ChestX-ray14 dataset (112,120 chest radiographs, 14 disease labels).
-- **Architecture:** Fine-tuned an ImageNet-pretrained DenseNet121 with staged transfer learning (frozen backbone → differential learning rates → full fine-tuning).
-- **Clinical Interpretability:** Implemented Grad-CAM from scratch to visualize disease-specific attention maps and investigate failure cases, false positives, and false negatives.
-- **Research Contribution:** Conducted an ablation study on class imbalance mitigation using weighted BCE loss and showed that performance bottlenecks for Pneumonia and Infiltration are driven more by visual ambiguity than label frequency.
-- **Metrics:** **Macro AUROC: 0.788** across 14 thoracic disease classes on the official NIH test split.
+**Python · XGBoost · SHAP · SQL · Google BigQuery · lifelines**
+
+An end-to-end clinical machine learning pipeline for in-hospital mortality prediction, extended with time-to-event analysis using MIMIC-IV v3.1.
+
+- **Data Engineering:** Built SQL-based feature extraction pipelines in Google BigQuery, joining 8+ clinical tables to aggregate patient demographics, vital signs, laboratory measurements, and clinical variables.
+- **Mortality Prediction:** Compared Logistic Regression and XGBoost while investigating the contribution of raw physiological features without SOFA composite scores.
+- **Leakage Prevention:** Identified and removed ICU length of stay as a predictor because it is only known after the ICU stay ends. The corrected XGBoost model achieved **0.909 AUROC** without this feature.
+- **Model Interpretability:** Used SHAP to examine feature contributions, including age, Glasgow Coma Scale components, urine output, respiratory rate, and laboratory measurements.
+- **Survival Analysis:** Implemented Kaplan–Meier curves and Cox proportional hazards regression using first-day clinical features and a 24-hour landmark.
+- **Model Evaluation:** Achieved a **0.807 held-out concordance index** for the Cox model and investigated proportional-hazards assumptions using Schoenfeld residuals.
+- **Methodological Limitations:** Documented the effects of discharge-related censoring, landmark cohort selection, and non-proportional hazards.
+
+**Research focus:** Clinical risk prediction, interpretable ML, prognostic modelling, survival analysis, and leakage-aware evaluation.
+
+- [📁 Repository](https://github.com/Adyan213/mimic-iv-mortality-prediction)
+- [📓 Classification Notebook](https://github.com/Adyan213/mimic-iv-mortality-prediction/blob/main/mimic-iv-mortality-prediction.ipynb)
+- [📓 Survival Analysis Notebook](https://github.com/Adyan213/mimic-iv-mortality-prediction/blob/main/MIMIC_IV_Survival_Analysis.ipynb)
+
+#### 2. NIH ChestX-ray14 Multi-Label Disease Classification
+
+**Python · PyTorch · DenseNet121 · Grad-CAM**
+
+Built a multi-label deep learning pipeline to classify 14 thoracic disease labels using the NIH ChestX-ray14 dataset containing 112,120 frontal-view chest radiographs.
+
+- **Architecture:** Fine-tuned an ImageNet-pretrained DenseNet121 using staged transfer learning, differential learning rates, and full-backbone fine-tuning.
+- **Evaluation:** Achieved **0.788 macro AUROC** across 14 disease classes on the official NIH test split.
+- **Interpretability:** Implemented Grad-CAM from scratch to visualize disease-specific activation maps and investigate false positives, false negatives, and model failure cases.
+- **Ablation Study:** Compared weighted and unweighted binary cross-entropy loss to investigate the effects of class imbalance on model performance.
+
+**Research focus:** Multi-label classification, transfer learning, explainable AI, and medical image evaluation.
+
 - [📁 Repository](https://github.com/Adyan213/Chest-X-Ray14-Classification)
 
-#### **MIMIC-IV ICU Mortality Prediction**
-*   **Overview:** Developed an in-hospital mortality prediction pipeline using real-world, restricted-access electronic health records (EHR).
-*   **Engineering:** Built complex data extraction pipelines via SQL on Google BigQuery, joining 8+ relational clinical tables to aggregate patient vitals, labs, and demographics.
-*   **Modeling & Interpretability:** Evaluated XGBoost models optimized with SHAP framework to provide feature-level clinical explanations for ICU mortality risk.
-*   **Metrics:** **AUC-ROC: 0.918** | *Credentialed PhysioNet Access*
-*   [📁 Repository](https://github.com/Adyan213/mimic-iv-mortality-prediction)
+#### 3. RSNA Pneumonia Detection Challenge
 
-#### **Chest X-Ray Pneumonia Classification**
-*   **Overview:** End-to-end deep learning pipeline for binary classification of chest radiographs (Normal vs. Pneumonia).
-*   **Architecture:** Benchmarked a custom CNN architecture against a DenseNet121 transfer learning pipeline in PyTorch.
-*   **Clinical Interpretability:** Implemented a from-scratch Grad-CAM localization layer to map model activations directly onto anatomical regions, providing visual verification for clinicians.
-*   **Metrics:** **AUC-ROC: 0.941** | **Macro F1: 0.87**
-*   [📁 Repository](https://github.com/Adyan213/Chest-X-Ray-Pneumonia-Classification)
+**Python · Deep Learning · Object Detection · Medical Imaging**
 
-#### **WiDS Datathon ICU Mortality Prediction**
-*   **Overview:** Predictive modeling on a large-scale dataset of 91,713 ICU patient records to analyze feature dependency.
-*   **Key Insight:** Proved through iterative baseline comparisons (Logistic Regression vs. XGBoost) that removing pre-computed clinical severity scores did not degrade model performance, highlighting the robustness of raw physiological features.
-*   **Metrics:** **AUC-ROC: 0.900** | **Macro F1: 0.71**
-*   [📁 Repository](https://github.com/Adyan213/WiDS-Datathon-2020-Mortality-Prediction)
+Developed a pneumonia detection pipeline using chest radiographs and radiologist-annotated bounding boxes, with an emphasis on evaluation, dataset confounding, and generalization.
+
+- **Object Detection:** Investigated pneumonia localization using bounding-box annotations and analyzed detection outputs.
+- **Dataset Confounding:** Examined differences in pneumonia prevalence between AP and PA radiographs, identifying view position as a potential confounder.
+- **Shortcut Learning:** Evaluated how view position, patient age, and sex could predict pneumonia labels without image features, highlighting the importance of non-image baseline comparisons.
+- **Generalization:** Investigated overfitting through training-loss and validation-mAP trends and evaluated horizontal-flip augmentation.
+- **Error Analysis:** Reviewed detection examples and considered the limitations of learning from observational medical imaging datasets.
+
+**Research focus:** Object detection, dataset bias, shortcut learning, and robust medical imaging evaluation.
+
+- [📁 Repository](https://github.com/Adyan213/RSNA-Pneumonia-Detection-Challenge)
+
+#### 4. Chest X-Ray Pneumonia Classification
+
+**Python · PyTorch · DenseNet121 · Grad-CAM**
+
+Developed an end-to-end binary classification pipeline to distinguish normal chest radiographs from pneumonia cases.
+
+- **Model Comparison:** Benchmarked a custom CNN against a DenseNet121 transfer learning model.
+- **Performance:** Achieved **0.941 AUROC** and **0.87 macro F1-score**.
+- **Interpretability:** Implemented Grad-CAM from scratch to visualize image regions contributing to model predictions.
+
+**Research focus:** Transfer learning, binary classification, and visual model interpretability.
+
+- [📁 Repository](https://github.com/Adyan213/Chest-X-Ray-Pneumonia-Classification)
+
+#### 5. WiDS Datathon 2020 — ICU Mortality Prediction
+
+**Python · Scikit-learn · XGBoost · Clinical Data Science**
+
+Investigated mortality prediction using a dataset containing 91,713 ICU patient records.
+
+- **Performance:** Achieved **0.900 AUROC** and **0.71 macro F1-score**.
+- **Feature Analysis:** Compared baseline and tree-based models while examining the impact of removing precomputed clinical severity scores.
+- **Key Finding:** Removing these scores did not substantially degrade predictive performance in the experiments, suggesting that other clinical variables retained considerable predictive information.
+
+**Research focus:** Clinical risk prediction, feature dependence, and model comparison.
+
+- [📁 Repository](https://github.com/Adyan213/WiDS-Datathon-2020-Mortality-Prediction)
 
 ---
 
 ### 🚀 Data Engineering & Core Software Projects
 
-#### **Indian Food Nutrition Analysis Dashboard**
-*   **Tech:** Python, Streamlit, SQLite
-*    Engineered a custom data ingestion pipeline to parse, clean, and migrate nutritional datasets from CSV into a structured SQLite database. Built an interactive Streamlit application to track daily nutritional targets.
-*   [📁 Repository](https://github.com/Adyan213/Indian-Food-Nutrition-Analysis)
+#### Indian Food Nutrition Analysis Dashboard
 
-#### **FIFA World Cup 2026 Simulation Framework**
-*   **Tech:** XGBoost, Deep NN, Python
-*   Developed a dual-engine classification core featuring a 1,000x Monte Carlo simulation loop to evaluate performance distributions and outcomes post-tournament.
-*   [🔗 Live App](https://fifa-world-cup-2026-predictor-mtu3qnzrb2wgk3nbecwwko.streamlit.app/) | [📁 Repository](https://github.com/Adyan213/FIFA-World-Cup-2026-Predictor)
+**Python · Streamlit · SQLite**
 
-#### **GeneLife — Algorithmic Medical Report Generator**
-*   **Tech:** JavaScript (ES6+)
-*   Built a lightweight, client-side rule-engine designed to parse user metrics and dynamically generate personalized preventative health risk assessments.
-*   [📁 Repository](https://github.com/Adyan213/GeneLife)
+- Built a data ingestion pipeline to clean nutritional datasets and migrate CSV data into a structured SQLite database.
+- Developed an interactive Streamlit dashboard for tracking nutritional information and daily dietary targets.
+
+[📁 Repository](https://github.com/Adyan213/Indian-Food-Nutrition-Analysis)
+
+#### FIFA World Cup 2026 Simulation Framework
+
+**Python · XGBoost · Deep Learning · Monte Carlo Simulation**
+
+- Developed a dual-engine prediction framework combining XGBoost and a deep neural network.
+- Implemented a 1,000-iteration Monte Carlo simulation to explore tournament outcome distributions.
+
+[🔗 Live App](https://fifa-world-cup-2026-predictor-mtu3qnzrb2wgk3nbecwwko.streamlit.app/) · [📁 Repository](https://github.com/Adyan213/FIFA-World-Cup-2026-Predictor)
+
+#### GeneLife — Algorithmic Medical Report Generator
+
+**JavaScript (ES6+)**
+
+- Built a lightweight, client-side rule engine to process user-provided metrics and generate personalized preventive-health risk assessments.
+
+[📁 Repository](https://github.com/Adyan213/GeneLife)
+
+---
+
+### 🔬 Research Interests
+
+- Biomedical Machine Learning
+- Medical Imaging and Computer-Aided Diagnosis
+- Clinical Risk Prediction and Prognostic Modelling
+- Survival Analysis and Time-to-Event Modelling
+- Explainable and Interpretable AI
+- Healthcare Data Science and Health Informatics
+- Dataset Bias, Confounding, and Robust Model Evaluation
+
+---
+
+### 🎓 Education
+
+**Computer Science — Pillai College of Engineering**
+
+Interested in interdisciplinary research at the intersection of machine learning, healthcare, medical imaging, and clinical data science.
 
 ---
 
 ### 📬 Connect with Me
 
-*   **LinkedIn:** [adyan-mukadam](https://www.linkedin.com/in/adyan-mukadam-44011a375/)
-*   **GitHub:** [Adyan213](https://github.com/Adyan213)
+- **LinkedIn:** [Adyan Mukadam](https://www.linkedin.com/in/adyan-mukadam-44011a375/)
+- **GitHub:** [Adyan213](https://github.com/Adyan213)
+
+I'm interested in connecting with researchers and interdisciplinary teams working on biomedical AI, medical imaging, and clinical machine learning.
