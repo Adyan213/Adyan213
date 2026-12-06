@@ -21,18 +21,17 @@ Currently building toward graduate school opportunities in **Biomedical ML, Heal
 
 ### 🩺 Biomedical Machine Learning Projects
 
-#### 1. MIMIC-IV ICU Mortality Prediction & Survival Analysis
-
-**Python · XGBoost · SHAP · SQL · Google BigQuery · lifelines**
+### 1. MIMIC-IV ICU Mortality Prediction & Survival Analysis
+Python · XGBoost · SHAP · SQL · Google BigQuery · lifelines
 
 An end-to-end clinical machine learning pipeline for in-hospital mortality prediction, extended with time-to-event analysis using MIMIC-IV v3.1.
 
 - **Data Engineering:** Built SQL-based feature extraction pipelines in Google BigQuery, joining 8+ clinical tables to aggregate patient demographics, vital signs, laboratory measurements, and clinical variables.
-- **Mortality Prediction:** Compared Logistic Regression and XGBoost while investigating the contribution of raw physiological features without SOFA composite scores.
-- **Leakage Prevention:** Identified and removed ICU length of stay as a predictor because it is only known after the ICU stay ends. The corrected XGBoost model achieved **0.909 AUROC** without this feature.
-- **Model Interpretability:** Used SHAP to examine feature contributions, including age, Glasgow Coma Scale components, urine output, respiratory rate, and laboratory measurements.
+- **Mortality Prediction:** Compared Logistic Regression (0.879 AUROC) and XGBoost (0.906 AUROC, 95% CI 0.898–0.912) on a patient-wise test set. Removing SOFA composite scores made no measurable difference (ΔAUROC +0.001, CI includes zero), suggesting the model learns organ-failure patterns from raw physiological features.
+- **Leakage Prevention:** Identified and removed ICU length of stay as a predictor because it is only known after the stay ends, moved to a patient-wise train/test split so no patient appears in both sets, and fitted all preprocessing on training data only.
+- **Model Interpretability:** Used SHAP to examine feature contributions, including age, Glasgow Coma Scale components, urine output, respiratory rate, and laboratory measurements, and checked calibration (Brier score 0.0645).
 - **Survival Analysis:** Implemented Kaplan–Meier curves and Cox proportional hazards regression using first-day clinical features and a 24-hour landmark.
-- **Model Evaluation:** Achieved a **0.807 held-out concordance index** for the Cox model and investigated proportional-hazards assumptions using Schoenfeld residuals.
+- **Model Evaluation:** Achieved a 0.807 held-out concordance index for the Cox model, used patient-level bootstrap confidence intervals for model comparisons, and tested proportional-hazards assumptions with Schoenfeld residuals.
 - **Methodological Limitations:** Documented the effects of discharge-related censoring, landmark cohort selection, and non-proportional hazards.
 
 **Research focus:** Clinical risk prediction, interpretable ML, prognostic modelling, survival analysis, and leakage-aware evaluation.
